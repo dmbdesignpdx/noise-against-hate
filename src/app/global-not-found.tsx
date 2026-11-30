@@ -4,13 +4,13 @@ import { buttonVariants } from "ui/button";
 import { PATH } from "@/constants";
 import { notFound } from "@/content/copy";
 import { label } from "@/content/labels";
-import { metaData } from "@/content/meta";
+import { homeMetaData } from "@/content/meta";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: PATH.home.origin,
-  title: `${notFound.title} - ${metaData.title}`,
+  title: `${notFound.title} - ${homeMetaData.title}`,
   description: notFound.message,
 };
 

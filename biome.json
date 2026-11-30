@@ -42,6 +42,9 @@
       "react": "recommended"
     },
     "rules": {
+      "security": {
+        "noDangerouslySetInnerHtml": "off"
+      },
       "correctness": {
         "useExhaustiveDependencies": "off"
       }

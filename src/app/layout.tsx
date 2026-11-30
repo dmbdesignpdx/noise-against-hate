@@ -3,11 +3,14 @@ import { Inter, Space_Grotesk } from "next/font/google";
 
 import { BgTexture } from "@/components/bg-texture";
 import { Footer } from "@/components/footer";
+import { Schema } from "@/components/schema";
 import { Shero } from "@/components/shero";
 import { PATH } from "@/constants";
-import { metaData } from "@/content/meta";
+import { homeMetaData } from "@/content/meta";
+import { siteSchema } from "@/content/structured";
 import { cn } from "@/lib/utils";
 import "./globals.css";
+import { getHexColor } from "@/utils/colors";
 
 const mono = Space_Grotesk({
   display: "swap",
@@ -31,19 +34,32 @@ export const metadata: Metadata = {
     canonical: PATH.home.href,
   },
   title: {
-    default: metaData.title,
-    template: `%s | ${metaData.title}`,
+    default: homeMetaData.title,
+    template: `%s | ${homeMetaData.title}`,
   },
-  description: metaData.description,
-  authors: [{ name: metaData.author.name, url: metaData.author.website }],
+  authors: [{ name: homeMetaData.author.name, url: homeMetaData.author.website }],
   formatDetection: {
     telephone: false,
+    email: false,
   },
   category: "music",
+  openGraph: {
+    title: homeMetaData.title,
+    description: homeMetaData.description,
+    url: PATH.home.href,
+    siteName: homeMetaData.title,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeMetaData.title,
+    description: homeMetaData.description,
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000",
+  themeColor: getHexColor("neutral", 950),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -59,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Shero />
         <main className="pbs-4 pbe-52">{children}</main>
         <Footer />
+        <Schema data={siteSchema} />
       </body>
     </html>
   );

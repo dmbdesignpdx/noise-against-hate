@@ -18,6 +18,8 @@ export const PATH = {
 } as const;
 
 export const PAGE_SIZE = 12;
-export const GITHUB = "https://github.com/dmbdesignpdx/noise-against-hate";
+export const GITHUB_PROFILE = "https://github.com/dmbdesignpdx";
+export const GITHUB_REPO = `${GITHUB_PROFILE}/noise-against-hate`;
 export const PLACEHOLDER = "https://picsum.photos/id/229/768";
 export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+export const LINKED_IN = "https://www.linkedin.com/in/danielblakepdx";
