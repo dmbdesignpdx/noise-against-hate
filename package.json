@@ -46,6 +46,7 @@
     "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
     "change-case": "^5.4.4",
+    "schema-dts": "^2.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   },

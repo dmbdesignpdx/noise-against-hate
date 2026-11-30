@@ -5,9 +5,11 @@ import { Suspense } from "react";
 import { buttonVariants } from "ui/button";
 import { BandList } from "@/components/band-list";
 import { InfoBlock } from "@/components/info-block";
+import { Schema } from "@/components/schema";
 import { heading } from "@/content/copy";
 import { label } from "@/content/labels";
 import { bandsMetaData } from "@/content/meta";
+import { bandsSchema } from "@/content/structured";
 import { cn } from "@/lib/utils";
 
 export const ensureStatic = "prefetch";
@@ -37,7 +39,7 @@ export default function Bands() {
         <BandList />
         <BackLink />
       </Suspense>
-      {/**/}
+      <Schema data={bandsSchema} />
     </div>
   );
 }
